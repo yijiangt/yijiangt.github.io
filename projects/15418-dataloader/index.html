@@ -122,6 +122,10 @@
     <h2>Status Updates</h2>
     <ul class="log">
       <li>
+        <span class="date">2026-11-26</span>
+        Work-stealing scheduler and the variable-cost, metadata-heavy, and text workloads complete.
+      </li>
+      <li>
         <span class="date">2026-11-22</span>
         Thread backend v0 done: <code>ThreadDataLoader</code> is a drop-in replacement for <code>DataLoader</code>, and all correctness tests pass on GHC.
       </li>
@@ -176,27 +180,27 @@
           <td class="who">Yueqi</td>
           <td><span class="chip done">Done</span></td>
         </tr>
-        <tr class="split current">
+        <tr class="split">
           <td class="when" rowspan="2">11/23 – 11/29<span class="when-note">Thanksgiving</span></td>
           <td>Work-stealing scheduler with ordered delivery; memory-budget backpressure</td>
+          <td class="who">Yueqi</td>
+          <td><span class="chip done">Done</span></td>
+        </tr>
+        <tr>
+          <td>Variable-cost, metadata-heavy, and text workloads</td>
+          <td class="who">James</td>
+          <td><span class="chip done">Done</span></td>
+        </tr>
+        <tr class="split current">
+          <td class="when" rowspan="2">11/30 – 12/6</td>
+          <td>Zero-copy collation; thread-private transforms and buffer pools; upstream fix</td>
           <td class="who">James</td>
           <td><span class="chip doing">In progress</span></td>
         </tr>
         <tr class="current">
-          <td>Variable-cost, metadata-heavy, and text workloads</td>
+          <td>Ablation switches; full evaluation and ablations</td>
           <td class="who">Yueqi</td>
           <td><span class="chip doing">In progress</span></td>
-        </tr>
-        <tr class="split">
-          <td class="when" rowspan="2">11/30 – 12/6</td>
-          <td>Zero-copy collation; thread-private transforms and buffer pools; upstream fix</td>
-          <td class="who">Yueqi</td>
-          <td><span class="chip todo">Planned</span></td>
-        </tr>
-        <tr>
-          <td>Ablation switches; full evaluation and ablations</td>
-          <td class="who">James</td>
-          <td><span class="chip todo">Planned</span></td>
         </tr>
         <tr class="split">
           <td class="when" rowspan="2">12/7 – 12/11</td>
