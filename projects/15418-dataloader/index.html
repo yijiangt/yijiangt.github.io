@@ -107,20 +107,36 @@
     <div class="links">
       <a class="btn primary" href="proposal.pdf" target="_blank" rel="noopener">Proposal (PDF)<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn primary" href="milestone.pdf" target="_blank" rel="noopener">Milestone Report (PDF)<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <span class="btn disabled" title="Due 12/10">Final Report</span>
-      <span class="btn disabled" title="Poster session 12/11">Poster</span>
+      <a class="btn primary" href="report.pdf" target="_blank" rel="noopener">Final Report (PDF)<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn primary" href="poster.pdf" target="_blank" rel="noopener">Poster (PDF)<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <span class="btn disabled" title="Coming soon">Code</span>
     </div>
   </header>
 
   <section id="summary">
     <h2>Summary</h2>
-    <p>We are going to build a thread-based backend for PyTorch’s <code>DataLoader</code> on free-threaded Python 3.14 with work-stealing scheduling, backpressure, and zero-copy collation, and compare it against multiprocess loading on GHC and NCSA Delta in throughput, CPU efficiency, memory, and tail latency.</p>
+    <p>We built a thread-based PyTorch <code>DataLoader</code> for free-threaded Python 3.14. Our 32-worker implementation on a 128-core NCSA Delta node matches the multiprocess <code>DataLoader</code>’s throughput on four of five workloads with 7–28× less memory.</p>
   </section>
 
   <section id="updates">
     <h2>Status Updates</h2>
     <ul class="log">
+      <li>
+        <span class="date">2026-12-10</span>
+        Final report and poster submitted.
+      </li>
+      <li>
+        <span class="date">2026-12-06</span>
+        Scaling runs on NCSA Delta with 1 to 64 workers. At 64 workers, the lock around task picking limits throughput.
+      </li>
+      <li>
+        <span class="date">2026-12-03</span>
+        Oldest-first scheduling merged. Imagenette peak memory drops by 40%.
+      </li>
+      <li>
+        <span class="date">2026-12-02</span>
+        Zero-copy collation, skip-shared-memory collation and thread-private attributes merged.
+      </li>
       <li>
         <span class="date">2026-11-26</span>
         Work-stealing scheduler and the variable-cost, metadata-heavy, and text workloads complete.
@@ -147,8 +163,8 @@
       <tbody>
         <tr><td><a class="doc-link" href="proposal.pdf" target="_blank" rel="noopener">Project proposal<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td><td class="when">Mon 11/9</td><td><span class="chip done">Submitted</span></td></tr>
         <tr><td><a class="doc-link" href="milestone.pdf" target="_blank" rel="noopener">Milestone report<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td><td class="when">Mon 11/23</td><td><span class="chip done">Submitted</span></td></tr>
-        <tr><td>Final report</td><td class="when">Thu 12/10</td><td><span class="chip todo">Upcoming</span></td></tr>
-        <tr><td>Poster session</td><td class="when">Fri 12/11</td><td><span class="chip todo">Upcoming</span></td></tr>
+        <tr><td><a class="doc-link" href="report.pdf" target="_blank" rel="noopener">Final report<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td><td class="when">Thu 12/10</td><td><span class="chip done">Submitted</span></td></tr>
+        <tr><td><a class="doc-link" href="poster.pdf" target="_blank" rel="noopener">Poster<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td><td class="when">Fri 12/11</td><td><span class="chip done">Submitted</span></td></tr>
       </tbody>
     </table>
   </section>
@@ -191,27 +207,22 @@
           <td class="who">James</td>
           <td><span class="chip done">Done</span></td>
         </tr>
-        <tr class="split current">
-          <td class="when" rowspan="2">11/30 – 12/6</td>
-          <td>Zero-copy collation; thread-private transforms and buffer pools; upstream fix</td>
-          <td class="who">James</td>
-          <td><span class="chip doing">In progress</span></td>
-        </tr>
-        <tr class="current">
-          <td>Ablation switches; full evaluation and ablations</td>
-          <td class="who">Yueqi</td>
-          <td><span class="chip doing">In progress</span></td>
-        </tr>
         <tr class="split">
-          <td class="when" rowspan="2">12/7 – 12/11</td>
-          <td>Stretch goals on NCSA Delta</td>
+          <td class="when" rowspan="2">11/30 – 12/6</td>
+          <td>Zero-copy and skip-shared-memory collation; scaling runs on NCSA Delta</td>
           <td class="who">James</td>
-          <td><span class="chip todo">Planned</span></td>
+          <td><span class="chip done">Done</span></td>
         </tr>
         <tr>
-          <td>Final report (12/10); poster graphs; poster session (12/11)</td>
+          <td>Oldest-first scheduling; thread-private attributes; full evaluation and ablations</td>
+          <td class="who">Yueqi</td>
+          <td><span class="chip done">Done</span></td>
+        </tr>
+        <tr>
+          <td class="when">12/7 – 12/11</td>
+          <td>Final report (12/10); poster; poster session (12/11)</td>
           <td class="who">James, Yueqi</td>
-          <td><span class="chip todo">Planned</span></td>
+          <td><span class="chip done">Done</span></td>
         </tr>
       </tbody>
     </table>
